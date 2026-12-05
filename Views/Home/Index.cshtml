@@ -1,0 +1,44 @@
+@{
+    ViewData["Title"] = "Inicio";
+}
+<header class="portada" id="inicio">
+    <div class="container">
+        <h1>Tu vehículo en las mejores manos</h1>
+        <p>Ofrecemos servicios profesionales de mantenimiento y cuidado automotriz.</p>
+        <a asp-controller="Mantenimientos" asp-action="Create" class="btn-principal">Solicitar mantenimiento</a>
+    </div>
+</header>
+<section class="seccion nosotros" id="nosotros">
+    <div class="container">
+        <h2 class="titulo-seccion">Sobre Nosotros</h2>
+        <div class="row align-items-center g-4">
+            <div class="col-md-6"><img src="https://images.unsplash.com/photo-1599256872237-5dcc0fbe9668?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Mecánico trabajando en un vehículo" /></div>
+            <div class="col-md-6">
+                <p>En AutoService XYZ brindamos mantenimiento preventivo y revisiones para ayudarte a cuidar el rendimiento y la seguridad de tu vehículo. Te explicamos cada recomendación con claridad para que puedas decidir qué servicio necesita tu automóvil.</p>
+                <p>Trabajamos con atención ordenada: recibimos tu solicitud, revisamos la información del vehículo y coordinamos el servicio. Nuestro objetivo es ofrecerte una atención responsable, transparente y enfocada en las necesidades de tu automóvil.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="seccion" id="servicios">
+    <div class="container">
+        <h2 class="titulo-seccion">Nuestros Servicios</h2>
+        <div class="row g-4">
+            <div class="col-md-4"><article class="tarjeta-servicio"><img src="https://cdn.prod.website-files.com/6857dbca0c489dd045345968/6857dbca0c489dd045345a39_%C3%96ljynvaihto.jpg" alt="Mecánico realizando un cambio de aceite al motor" /><div class="contenido-servicio"><h4>Cambio de aceite</h4><p>Reemplazamos el aceite usado y revisamos el filtro para ayudar a lubricar el motor y reducir el desgaste.</p><a asp-controller="Mantenimientos" asp-action="Create" class="btn btn-outline-dark">Solicitar servicio</a></div></article></div>
+            <div class="col-md-4"><article class="tarjeta-servicio"><img src="https://d15k2d11r6t6rl.cloudfront.net/pub/bfra/63pyn0le/w8x/zad/k6a/mechanic-carries-out-replacement-brakes-car-workshop.jpg" alt="Mecánico revisando los frenos" /><div class="contenido-servicio"><h4>Revisión de frenos</h4><p>Revisamos pastillas, discos y componentes visibles para ayudar a mantener una frenada segura.</p><a asp-controller="Mantenimientos" asp-action="Create" class="btn btn-outline-dark">Solicitar servicio</a></div></article></div>
+            <div class="col-md-4"><article class="tarjeta-servicio"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Young_mechanic_with_laptop_doing_car_diagnostic_at_automobile_repair_shop_close.jpg/960px-Young_mechanic_with_laptop_doing_car_diagnostic_at_automobile_repair_shop_close.jpg" alt="Mecánico realizando diagnóstico automotriz" /><div class="contenido-servicio"><h4>Diagnóstico automotriz</h4><p>Evaluamos síntomas y señales del tablero para orientar la búsqueda de fallas mecánicas o electrónicas.</p><a asp-controller="Mantenimientos" asp-action="Create" class="btn btn-outline-dark">Solicitar servicio</a></div></article></div>
+        </div>
+    </div>
+</section>
+<section class="seccion contacto" id="contacto">
+    <div class="container">
+        <h2 class="titulo-seccion">Contáctanos</h2>
+        <p class="contacto-intro">Estamos listos para ayudarte con tu vehículo. Escríbenos o visítanos.</p>
+        <div class="row g-4 contacto-datos">
+            <div class="col-md-6 col-lg-3"><article class="contacto-tarjeta"><span class="contacto-icono" aria-hidden="true">✉</span><h3>Correo electrónico</h3><a href="mailto:autoservice@gmail.com">autoservice@gmail.com</a><p>Consultas y solicitudes de servicio</p></article></div>
+            <div class="col-md-6 col-lg-3"><article class="contacto-tarjeta"><span class="contacto-icono" aria-hidden="true">☎</span><h3>Teléfono</h3><a href="tel:+59320000000">(02) 000-0000</a><p>Línea de atención (número de ejemplo)</p></article></div>
+            <div class="col-md-6 col-lg-3"><article class="contacto-tarjeta"><span class="contacto-icono" aria-hidden="true">⌖</span><h3>Ubicación</h3><p>Av. Los Motores 123 y Calle del Taller<br /><small>Sector ficticio, Quito, Ecuador</small></p></article></div>
+            <div class="col-md-6 col-lg-3"><article class="contacto-tarjeta"><span class="contacto-icono" aria-hidden="true">◷</span><h3>Horario de atención</h3><p>Lunes a viernes<br />08:00 – 18:00</p><p>Sábados<br />08:00 – 13:00</p></article></div>
+        </div>
+    </div>
+</section>

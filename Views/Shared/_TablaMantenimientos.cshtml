@@ -1,0 +1,43 @@
+@model MantenimientosIndexViewModel
+@{
+    var estados = new[] { "Pendiente", "En revisión", "En proceso", "Cancelado", "Finalizado" };
+}
+<section class="mb-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+        <h2 class="mb-0">Gestión de mantenimientos</h2>
+        <a asp-controller="Mantenimientos" asp-action="Create" class="btn btn-primary">Nueva solicitud</a>
+    </div>
+    <div class="formulario-card table-responsive">
+        <table class="table table-bordered table-striped align-middle mb-0">
+            <thead class="table-dark"><tr><th>Placa</th><th>Tipo de servicio</th><th>Fecha</th><th>Hora</th><th>Kilometraje</th><th>Estado</th><th>Observaciones</th><th>Acciones</th></tr></thead>
+            <tbody>
+            @if (Model.Mantenimientos.Count == 0)
+            {
+                <tr><td colspan="8" class="text-center py-4">No hay mantenimientos registrados. Verifica también que la base de datos tenga los catálogos iniciales.</td></tr>
+            }
+            @foreach (var item in Model.Mantenimientos)
+            {
+                <tr>
+                    <td class="fw-bold">@item.Placa</td><td>@item.TipoServicio</td><td>@item.Fecha.ToString("yyyy-MM-dd")</td><td>@item.Hora.ToString(@"hh\:mm")</td><td>@item.Kilometraje.ToString("N0") km</td><td>
+                        <form asp-controller="Mantenimientos" asp-action="ChangeState" method="post" class="d-flex gap-1">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <select name="estado" class="form-select form-select-sm" aria-label="Cambiar estado de @item.Placa" onchange="this.form.submit()">
+                                @foreach (var estado in estados)
+                                {
+                                    if (item.Estado == estado) { <option value="@estado" selected>@estado</option> }
+                                    else { <option value="@estado">@estado</option> }
+                                }
+                            </select>
+                        </form>
+                    </td><td>@(string.IsNullOrWhiteSpace(item.Observaciones) ? "—" : item.Observaciones)</td>
+                    <td class="text-nowrap"><a asp-controller="Mantenimientos" asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Editar</a>
+                        <form asp-controller="Mantenimientos" asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('¿Eliminar esta solicitud de mantenimiento? Esta acción no se puede deshacer.');">
+                            <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>

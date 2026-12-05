@@ -1,0 +1,16 @@
+@model MantenimientosIndexViewModel
+@{
+    ViewData["Title"] = "Panel de mantenimientos";
+}
+<div class="container my-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div><h1 class="mb-1">Panel de Administración</h1><p class="text-muted mb-0">Gestión de solicitudes de mantenimiento</p></div>
+        <a asp-controller="Mantenimientos" asp-action="Create" class="btn btn-primary">Nueva solicitud</a>
+    </div>
+    <div class="row g-3 mb-5">
+        <div class="col-md-4"><div class="card shadow p-3 text-center"><h5>Total de registros</h5><h2>@Model.Total</h2></div></div>
+        <div class="col-md-4"><div class="card shadow p-3 text-center"><h5>Pendientes</h5><h2>@Model.Pendientes</h2></div></div>
+        <div class="col-md-4"><div class="card shadow p-3 text-center"><h5>Finalizados</h5><h2>@Model.Finalizados</h2></div></div>
+    </div>
+    <partial name="_TablaMantenimientos" model="Model" />
+</div>

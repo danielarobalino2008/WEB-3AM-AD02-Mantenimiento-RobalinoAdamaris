@@ -1,0 +1,27 @@
+@model MantenimientoFormViewModel
+@{
+    var editando = Model.Id > 0;
+    ViewData["Title"] = editando ? "Editar mantenimiento" : "Registrar mantenimiento";
+}
+<section class="formulario-portada"><div class="container"><h1>@(editando ? "Editar solicitud" : "Solicitud de Mantenimiento")</h1><p>Cuida tu vehículo con nuestros servicios profesionales.</p></div></section>
+<section class="container formulario-contenedor">
+    <div class="formulario-card">
+        <div class="formulario-titulo"><h2>@(editando ? "Actualizar mantenimiento" : "Registrar mantenimiento")</h2><p>Completa los datos de la solicitud. Los catálogos se consultan desde SQL Server.</p></div>
+        <form asp-action="@(editando ? "Edit" : "Create")" asp-route-id="@Model.Id" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+            <input asp-for="Id" type="hidden" />
+            <div class="grupo-formulario"><h4>01. Vehículo y servicio</h4><div class="row g-4">
+                <div class="col-md-6"><label asp-for="VehiculoId" class="form-label"></label><select asp-for="VehiculoId" asp-items="Model.Vehiculos" class="form-select" required><option value="">Seleccione un vehículo</option></select><span asp-validation-for="VehiculoId" class="text-danger"></span></div>
+                <div class="col-md-6"><label asp-for="TipoMantenimientoId" class="form-label"></label><select asp-for="TipoMantenimientoId" asp-items="Model.TiposMantenimiento" class="form-select" required><option value="">Seleccione un servicio</option></select><span asp-validation-for="TipoMantenimientoId" class="text-danger"></span></div>
+            </div></div>
+            <div class="grupo-formulario"><h4>02. Programación y estado del vehículo</h4><div class="row g-4">
+                <div class="col-md-4"><label asp-for="Fecha" class="form-label"></label><input asp-for="Fecha" type="date" class="form-control" required /><span asp-validation-for="Fecha" class="text-danger"></span></div>
+                <div class="col-md-4"><label asp-for="Hora" class="form-label"></label><input asp-for="Hora" type="time" step="60" class="form-control" required /><span asp-validation-for="Hora" class="text-danger"></span></div>
+                <div class="col-md-4"><label asp-for="Kilometraje" class="form-label"></label><input asp-for="Kilometraje" type="number" min="0" step="1" class="form-control" required /><span asp-validation-for="Kilometraje" class="text-danger"></span></div>
+                <div class="col-12"><label asp-for="Observaciones" class="form-label"></label><textarea asp-for="Observaciones" class="form-control" rows="4" maxlength="500" placeholder="Describe el trabajo o los síntomas del vehículo..." required></textarea><span asp-validation-for="Observaciones" class="text-danger"></span></div>
+            </div></div>
+            <div class="formulario-botones"><a asp-controller="Admin" asp-action="Index" class="btn-volver">Volver al listado</a><button type="submit" class="btn-registrar">@(editando ? "Guardar cambios" : "Registrar mantenimiento")</button></div>
+        </form>
+    </div>
+</section>
+

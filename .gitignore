@@ -1,0 +1,26 @@
+# .NET build output
+bin/
+obj/
+**/bin/
+**/obj/
+
+# Visual Studio and user-specific settings
+.vs/
+*.user
+*.suo
+*.cache
+
+# Temporary/editor files
+*.tmp
+*.temp
+*.log
+*.bak
+*.swp
+*~
+
+# Local environment files and credentials
+.env
+.env.*
+!.env.example
+secrets.json
+appsettings.*.json
